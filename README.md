@@ -1,6 +1,5 @@
-# WETR on InternVL3.5-4B
-
-Training-free video and text emotion recognition with a frozen InternVL3.5-4B backbone. WETR applies Noise-suppressed Token Selection (NTS) and State-strengthened Token Reweighting (STR) during the language model prefill.
+# WETR: World-Model Inspired Emotion-aware Token Refinement for Training-Free
+Multimodal Large Language Models (MLLMs) show promise for Multimodal Emotion Recognition (MER) but often remain unreliable because sparse emotional cues could be easily overwhelmed and affected by redundant context. While fine-tuning is effective, it is usually costly when using large models. Training-free methods like chain-of-thought reasoning provide a practical alternative, but they mostly rely on heuristic prompting to influence the model behaviors and do not explicitly focus on emotion relevant tokens internally, which would allow decision-relevant emotional tokens to be diluted by environmental noise, resulting in unstable predictions. To address this limitation without training, we rethink MER from a world-model perspective that treats emotion as a latent state inferred from noisy and redundant multimodal observations. Under frozen parameters, this view suggests that robustness depends on constraining why and how tokens contribute to inference. Based on this insight, we propose WETR (World-Model inspired Emotion-aware Token Refinement), a training-free, plug-and-play regulator that reshapes token usage through two mechanisms: Noise-suppressed Token Selection (NTS), which suppresses redundant intra-modal noise, and State-strengthened Token Reweighting (STR), which amplifies decision-relevant emotional tokens. Experiments on multiple MER benchmarks demonstrate that WETR consistently improves accuracy and stability under frozen parameters, which also improves token-level interpretability.
 
 **ICML 2026** · [Paper and citation](https://proceedings.mlr.press/v306/liu26o.html) · [Backbone checkpoint](https://huggingface.co/OpenGVLab/InternVL3_5-4B)
 
@@ -38,20 +37,4 @@ python -m wetr evaluate \
 
 Use --dataset ch_sims for CH-SIMS, or --dataset mafw for the five official MAFW folds. MAFW also accepts --fold 1 through --fold 5 when running folds separately. Use one output directory across folds to keep the fold databases together. Running without --fold reuses compatible checkpoints and computes the complete five-fold mean. Every checkpoint stores a hash of the input protocol and a signature of the model, device and code. Repeating the command skips predictions already committed to SQLite.
 
-## Reproduction reference
 
-Table entries are percentages. The local column was recomputed with the release evaluator from complete archived predictions of the original 4B pipeline. Fresh release runs should report their own measured results. See [reproduction protocol and verification](REPRODUCIBILITY.md).
-
-| Dataset | Metrics | Paper Table 1 | Local 4B reproduction | Weighted F1 difference (pp) |
-|---|---|---|---|---:|
-| MER23 | WAR / UAR / weighted F1 | 64.72 / 59.86 / 65.17 | 64.48 / 59.69 / 65.02 | −0.15 |
-| CH-SIMS | ACC-2 / ACC-3 / weighted F1-2 | 87.63 / 69.15 / 87.68 | 87.89 / 67.83 / 87.99 | +0.31 |
-| MAFW | WAR / UAR / weighted F1 | 60.96 / 46.95 / 57.08 | 60.82 / 46.44 / 56.77 | −0.31 |
-
-## Tests
-
-~~~bash
-python -m unittest discover -s tests -v
-~~~
-
-The tests cover the original trigger schedule, protected query positions, frame sampling, prediction parsing, and the benchmark metrics. Model weights and dataset files are supplied separately.
