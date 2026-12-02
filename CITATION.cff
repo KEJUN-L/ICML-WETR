@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this implementation, cite the associated paper."
+title: "WETR on InternVL3.5-4B"
+authors:
+  - {family-names: Liu, given-names: Kejun}
+  - {family-names: Chen, given-names: Zhe}
+  - {family-names: Liu, given-names: Yuanyuan}
+  - {family-names: Wang, given-names: Ke}
+  - {family-names: Zhan, given-names: Yibing}
+  - {family-names: Xiang, given-names: Wei}
+  - {family-names: Zhang, given-names: Hongyan}
+preferred-citation:
+  type: conference-paper
+  title: "World-Model Inspired Emotion-aware Token Refinement for Training-Free Multimodal Emotion Recognition"
+  authors:
+    - {family-names: Liu, given-names: Kejun}
+    - {family-names: Chen, given-names: Zhe}
+    - {family-names: Liu, given-names: Yuanyuan}
+    - {family-names: Wang, given-names: Ke}
+    - {family-names: Zhan, given-names: Yibing}
+    - {family-names: Xiang, given-names: Wei}
+    - {family-names: Zhang, given-names: Hongyan}
+  collection-title: "Proceedings of Machine Learning Research"
+  conference: {name: "International Conference on Machine Learning"}
+  volume: 306
+  start: 75687
+  end: 75697
+  year: 2026
+  url: "https://proceedings.mlr.press/v306/liu26o.html"

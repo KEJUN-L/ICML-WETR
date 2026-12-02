@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+outputs/
+checkpoints/
+data/
+configs/datasets.local.yaml
+.env
+*.sqlite3*
+*.safetensors
+*.avi
+*.mp4
+*.log
