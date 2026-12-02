@@ -1,0 +1,10 @@
+# Paths can be absolute or relative to this configuration file.
+mer23:
+  test_labels: /path/to/MER23/test-label-with-text.csv
+  test_videos: /path/to/MER23/test1
+ch_sims:
+  labels: /path/to/CH-SIMS/label.csv
+  videos: /path/to/CH-SIMS/Raw
+mafw:
+  splits: /path/to/MAFW/Train & Test Set/single
+  videos: /path/to/MAFW/data/clips/clips
